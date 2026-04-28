@@ -6,12 +6,13 @@ public class TransportCompany extends Company{
     String LocationFrom, LocatonTo;
     String EstimatedTimeTransport;
 
-    public TransportCompany(String companyName, String companyAddress, String productName, double productWeight, int productClassification, String method, double weightTransport, String locationFrom, String locatonTo) {
-        super(companyName, companyAddress, productName, productWeight, productClassification);
+    public TransportCompany(String companyName, String companyAddress, CompanyProduct product, double incomeWeight, double outWeight, String method, double weightTransport, String locationFrom, String locatonTo, String estimatedTimeTransport) {
+        super(companyName, companyAddress, product, incomeWeight, outWeight);
         this.method = method;
         WeightTransport = weightTransport;
         LocationFrom = locationFrom;
         LocatonTo = locatonTo;
+        EstimatedTimeTransport = estimatedTimeTransport;
     }
 
     public String getMethod() {
