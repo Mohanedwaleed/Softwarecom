@@ -2,10 +2,10 @@ package features.company;
 
 import java.util.ArrayList;
 
-public class BeakaryCompany extends Company{
+public class BakeryCompany extends Company{
     ArrayList<String> Products;
 
-    public BeakaryCompany(String companyName, String companyAddress, String productName, double productWeight, int productClassification) {
+    public BakeryCompany(String companyName, String companyAddress, String productName, double productWeight, int productClassification) {
         super(companyName, companyAddress, productName, productWeight, productClassification);
     }
 
