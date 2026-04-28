@@ -2,14 +2,14 @@ package features.company;
 
 public class TransportCompany extends Company{
     String method;
-    double WightTransport;
+    double WeightTransport;
     String LocationFrom, LocatonTo;
-    String StmatedTimeTransport;
+    String EstimatedTimeTransport;
 
-    public TransportCompany(String companyName, String companyAddress, String productName, double productWeight, int productClassification, String method, double wightTransport, String locationFrom, String locatonTo) {
+    public TransportCompany(String companyName, String companyAddress, String productName, double productWeight, int productClassification, String method, double weightTransport, String locationFrom, String locatonTo) {
         super(companyName, companyAddress, productName, productWeight, productClassification);
         this.method = method;
-        WightTransport = wightTransport;
+        WeightTransport = weightTransport;
         LocationFrom = locationFrom;
         LocatonTo = locatonTo;
     }
@@ -22,12 +22,12 @@ public class TransportCompany extends Company{
         this.method = method;
     }
 
-    public double getWightTransport() {
-        return WightTransport;
+    public double getWeightTransport() {
+        return WeightTransport;
     }
 
-    public void setWightTransport(double wightTransport) {
-        WightTransport = wightTransport;
+    public void setWeightTransport(double weightTransport) {
+        WeightTransport = weightTransport;
     }
 
     public String getLocationFrom() {
@@ -46,11 +46,11 @@ public class TransportCompany extends Company{
         LocatonTo = locatonTo;
     }
 
-    public String getStmatedTimeTransport() {
-        return StmatedTimeTransport;
+    public String getEstimatedTimeTransport() {
+        return EstimatedTimeTransport;
     }
 
-    public void setStmatedTimeTransport(String stmatedTimeTransport) {
-        StmatedTimeTransport = stmatedTimeTransport;
+    public void setEstimatedTimeTransport(String estimatedTimeTransport) {
+        EstimatedTimeTransport = estimatedTimeTransport;
     }
 }
