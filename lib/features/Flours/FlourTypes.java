@@ -1,4 +1,4 @@
-package features.company;
+package features.Flours;
 
 abstract class FlourTypes {
 

@@ -1,12 +1,13 @@
 package features.company;
 
-public class MillsCompany extends Company implements CheckWeight {
+public class MillsCompany extends Company {
     private double WeightAfterGrilling;
     private CompanyProduct product;
 
-    public MillsCompany(String companyName, String companyAddress, String productName, double productWeight, int productClassification, double incomeWeight, double weightAfterGrilling) {
-        super(companyName, companyAddress, productName, productWeight, productClassification);
-        this.WeightAfterGrilling = weightAfterGrilling;
+    public MillsCompany(String companyName, String companyAddress, CompanyProduct product, double incomeWeight, double outWeight, double weightAfterGrilling, CompanyProduct product1) {
+        super(companyName, companyAddress, product, incomeWeight, outWeight);
+        WeightAfterGrilling = weightAfterGrilling;
+        this.product = product1;
     }
 
     public void setWeightAfterGrilling(double weightAfterGrilling) {

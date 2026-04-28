@@ -7,10 +7,12 @@ public class Company {
     private double incomeWeight;
     private double outWeight;
 
-    public Company(String companyName, String companyAddress, String productName, double productWeight, int productClassification) {
+    public Company(String companyName, String companyAddress, CompanyProduct product, double incomeWeight, double outWeight) {
         this.companyName = companyName;
         this.companyAddress = companyAddress;
-        this.product = new CompanyProduct(productName, productWeight, productClassification);
+        this.product = product;
+        this.incomeWeight = incomeWeight;
+        this.outWeight = outWeight;
     }
 
     public String getCompanyName() {

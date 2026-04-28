@@ -6,8 +6,10 @@ public class Distrbutioncompany extends Company{
     double totalWheat;
     ArrayList<String> countries;
 
-    public Distrbutioncompany(String companyName, String companyAddress, String productName, double productWeight, int productClassification) {
-        super(companyName, companyAddress, productName, productWeight, productClassification);
+    public Distrbutioncompany(String companyName, String companyAddress, CompanyProduct product, double incomeWeight, double outWeight, double totalWheat, ArrayList<String> countries) {
+        super(companyName, companyAddress, product, incomeWeight, outWeight);
+        this.totalWheat = totalWheat;
+        this.countries = countries;
     }
 
     public double getTotalWheat() {
