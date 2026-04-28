@@ -5,7 +5,6 @@ public class Company {
     private String companyAddress;
     private CompanyProduct product;
     private double incomeWeight;
-    private double outWeight;
 
     public Company(String companyName, String companyAddress, String productName, double productWeight, int productClassification) {
         this.companyName = companyName;
@@ -42,11 +41,6 @@ public class Company {
 
     public void setIncomeWeight(double incomeWeight) {
         this.incomeWeight = incomeWeight;
-    }
-
-
-    public void setOutWeight(double outWeight) {
-        this.outWeight = outWeight;
     }
 
 

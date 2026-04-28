@@ -1,8 +1,8 @@
 package features.auth;
 
 public class Login {
-    private static String username;
-    protected static String password;
+    private String username;
+    private String password;
 
     public Login(String username, String password) {
         this.username = username;
