@@ -1,13 +1,16 @@
 package features.company;
 
-public class TransportCompany extends Company{
+import features.Observers.Observers;
+import features.Observers.TransportSubject;
+
+public class TransportCompany extends Company implements TransportSubject {
     String method;
     double WeightTransport;
     String LocationFrom, LocatonTo;
     String EstimatedTimeTransport;
 
-    public TransportCompany(String companyName, String companyAddress, CompanyProduct product, double incomeWeight, double outWeight, String method, double weightTransport, String locationFrom, String locatonTo, String estimatedTimeTransport) {
-        super(companyName, companyAddress, product, incomeWeight, outWeight);
+    public TransportCompany(String companyName, String companyAddress, String companyProduct, double incomeWeight, double outWeight, String method, double weightTransport, String locationFrom, String locatonTo, String estimatedTimeTransport) {
+        super(companyName, companyAddress, companyProduct, incomeWeight, outWeight);
         this.method = method;
         WeightTransport = weightTransport;
         LocationFrom = locationFrom;
@@ -53,5 +56,21 @@ public class TransportCompany extends Company{
 
     public void setEstimatedTimeTransport(String estimatedTimeTransport) {
         EstimatedTimeTransport = estimatedTimeTransport;
+    }
+
+
+    @Override
+    public void registerObserver(Observers o) {
+        // print or send
+    }
+
+    @Override
+    public void removeObserver(Observers o) {
+
+    }
+
+    @Override
+    public void notifyObservers() {
+
     }
 }

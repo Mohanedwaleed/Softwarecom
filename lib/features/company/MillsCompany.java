@@ -1,34 +1,45 @@
 package features.company;
 
-public class MillsCompany extends Company {
+import features.Observers.Observers;
+
+public class MillsCompany extends Company implements Observers {
     private double WeightAfterGrilling;
     private String CompanyProduct ;
 
-    public MillsCompany(String companyName, String companyAddress, CompanyProduct product, double incomeWeight, double outWeight, double weightAfterGrilling, CompanyProduct product1) {
-        super(companyName, companyAddress, product, incomeWeight, outWeight);
+    public MillsCompany(String companyName, String companyAddress, String companyProduct, double incomeWeight, double outWeight, double weightAfterGrilling, String companyProduct1) {
+        super(companyName, companyAddress, companyProduct, incomeWeight, outWeight);
         WeightAfterGrilling = weightAfterGrilling;
-        this.product = product1;
+        CompanyProduct = companyProduct1;
     }
 
     public void setWeightAfterGrilling(double weightAfterGrilling) {
         WeightAfterGrilling = weightAfterGrilling;
     }
 
-    @Override
-    public CompanyProduct getProduct() {
-        return product;
+
+    public double getWeightAfterGrilling() {
+        return WeightAfterGrilling;
     }
 
     @Override
-    public void setProduct(CompanyProduct product) {
-        this.product = product;
+    public String getCompanyProduct() {
+        return CompanyProduct;
     }
 
-    public void checkWeight (double incomeWeight,double outWeight){
+    @Override
+    public void setCompanyProduct(String companyProduct) {
+        CompanyProduct = companyProduct;
+    }
+
+    public void checkWeight (double incomeWeight, double outWeight){
         if (outWeight == incomeWeight){
             System.out.println("weight is correct ");
         }else
             System.out.println("weight is not correct ");
+    }
+
+    public void update(String data) {
+        System.out.println("wheat received: " + data);
     }
 
 

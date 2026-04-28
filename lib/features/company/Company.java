@@ -7,10 +7,10 @@ public class Company {
     private double incomeWeight;
     private double outWeight;
 
-    public Company(String companyName, String companyAddress, CompanyProduct product, double incomeWeight, double outWeight) {
+    public Company(String companyName, String companyAddress, String companyProduct, double incomeWeight, double outWeight) {
         this.companyName = companyName;
         this.companyAddress = companyAddress;
-        this.product = product;
+        CompanyProduct = companyProduct;
         this.incomeWeight = incomeWeight;
         this.outWeight = outWeight;
     }
@@ -29,14 +29,17 @@ public class Company {
         this.companyAddress = companyAddress;
     }
 
-    public CompanyProduct getProduct() {
-        return product;
-    }
-    public void setProduct(CompanyProduct product) {
-        this.product = product;
+    public String getCompanyProduct() {
+        return CompanyProduct;
     }
 
+    public void setCompanyProduct(String companyProduct) {
+        CompanyProduct = companyProduct;
+    }
 
+    public double getOutWeight() {
+        return outWeight;
+    }
 
     public double getIncomeWeight() {
         return incomeWeight;

@@ -1,13 +1,15 @@
 package features.company;
 
+import features.Observers.Observers;
+
 import java.util.ArrayList;
 
-public class Distrbutioncompany extends Company{
+public class Distrbutioncompany extends Company implements Observers {
     double totalWheat;
     ArrayList<String> countries;
 
-    public Distrbutioncompany(String companyName, String companyAddress, CompanyProduct product, double incomeWeight, double outWeight, double totalWheat, ArrayList<String> countries) {
-        super(companyName, companyAddress, product, incomeWeight, outWeight);
+    public Distrbutioncompany(String companyName, String companyAddress, String companyProduct, double incomeWeight, double outWeight, double totalWheat, ArrayList<String> countries) {
+        super(companyName, companyAddress, companyProduct, incomeWeight, outWeight);
         this.totalWheat = totalWheat;
         this.countries = countries;
     }
@@ -28,7 +30,12 @@ public class Distrbutioncompany extends Company{
         this.countries = countries;
     }
 
-    public void AssingnToPlace(String country , double totalWheat){
+    public void AssingnToPlace(String country, double totalWheat) {
         // function to distbute the wheat
     }
+
+    public void update(String data) {
+        System.out.println("Wheat received: " + data);
+    }
+
 }
