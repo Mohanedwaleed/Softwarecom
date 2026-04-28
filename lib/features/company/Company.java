@@ -3,7 +3,7 @@ package features.company;
 public class Company {
     private String companyName;
     private String companyAddress;
-    private CompanyProduct product;
+    private String CompanyProduct;
     private double incomeWeight;
     private double outWeight;
 

@@ -2,7 +2,7 @@ package features.company;
 
 public class MillsCompany extends Company {
     private double WeightAfterGrilling;
-    private CompanyProduct product;
+    private String CompanyProduct ;
 
     public MillsCompany(String companyName, String companyAddress, CompanyProduct product, double incomeWeight, double outWeight, double weightAfterGrilling, CompanyProduct product1) {
         super(companyName, companyAddress, product, incomeWeight, outWeight);

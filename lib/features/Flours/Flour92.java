@@ -1,7 +1,7 @@
 package features.Flours;
 
 class Flour92 extends FlourTypes {
-
+ String herbs= "thyme";
     protected void checkWheat() {
         System.out.println("Checking high quality wheat for Flour 92%");
     }
@@ -13,7 +13,7 @@ class Flour92 extends FlourTypes {
     protected void packageFlour() {
         System.out.println("Packaging Flour 92%");
     }
-    protected void AddHerbs() {
-        System.out.println("Adding herbs: Garlic powder");
+    public void addHerbs(String herbs) {
+        System.out.println("Adding herbs: " + herbs);
     }
 }
