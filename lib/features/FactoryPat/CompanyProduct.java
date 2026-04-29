@@ -1,15 +1,15 @@
-package features.company;
+package features.FactoryPat;
 
-public class CompanyProduct {
+public abstract class CompanyProduct {
     String productName;
-    String manifuctionDate;
+    String productionDate;
     String productExperiDate;
     double productWeight;
     int productClassification;
 
-    public CompanyProduct(String productName, String manifuctionDate, String productExperiDate, double productWeight, int productClassification) {
+    public CompanyProduct(String productName, String productionDate, String productExperiDate, double productWeight, int productClassification) {
         this.productName = productName;
-        this.manifuctionDate = manifuctionDate;
+        this.productionDate = productionDate;
         this.productExperiDate = productExperiDate;
         this.productWeight = productWeight;
         this.productClassification = productClassification;
@@ -24,11 +24,11 @@ public class CompanyProduct {
     }
 
     public String getManifuctionDate() {
-        return manifuctionDate;
+        return productionDate;
     }
 
     public void setManifuctionDate(String manifuctionDate) {
-        this.manifuctionDate = manifuctionDate;
+        this.productionDate = productionDate;
     }
 
     public String getProductExperiDate() {
