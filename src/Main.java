@@ -1,5 +1,6 @@
 import features.auth.Login;
 import features.company.MillsCompany;
+import singelton.CheckWheat;
 
 import java.util.List;
 import java.util.Scanner;

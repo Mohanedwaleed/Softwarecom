@@ -1,17 +1,19 @@
 package features.company;
 
 import features.Observers.Observers;
-
 import java.util.ArrayList;
+import singelton.CheckWheat;
 
 public class Distrbutioncompany extends Company implements Observers {
     double totalWheat;
     ArrayList<String> countries;
+    private CheckWheat checkWheatInstance;
 
     public Distrbutioncompany(String companyName, String companyAddress, String companyProduct, double incomeWeight, double outWeight, double totalWheat, ArrayList<String> countries) {
         super(companyName, companyAddress, companyProduct, incomeWeight, outWeight);
         this.totalWheat = totalWheat;
         this.countries = countries;
+        this.checkWheatInstance = CheckWheat.getInstance();
     }
 
     public double getTotalWheat() {
