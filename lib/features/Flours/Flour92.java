@@ -1,6 +1,6 @@
 package features.Flours;
 
-class Flour92 extends FlourTypes {
+public class Flour92 extends FlourTypes {
  String herbs= "thyme";
     protected void checkWheat() {
         System.out.println("Checking high quality wheat for Flour 92%");

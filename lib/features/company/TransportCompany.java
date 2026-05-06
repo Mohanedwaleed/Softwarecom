@@ -1,29 +1,50 @@
 package features.company;
 
+import features.IteratorPat.Iterator;
+import features.IteratorPat.TransportMethodList;
 import features.Observers.Observers;
 import features.Observers.TransportSubject;
+import java.util.ArrayList;
 
 public class TransportCompany extends Company implements TransportSubject {
-    String method;
+    private TransportMethodList methodList;   // replaces the single String method
     double WeightTransport;
     String LocationFrom, LocatonTo;
     String EstimatedTimeTransport;
+    private ArrayList<Observers> observers; // List to hold all observers
 
-    public TransportCompany(String companyName, String companyAddress, String companyProduct, double incomeWeight, double outWeight, String method, double weightTransport, String locationFrom, String locatonTo, String estimatedTimeTransport) {
+    public TransportCompany(String companyName, String companyAddress, String companyProduct,
+                            double incomeWeight, double outWeight,
+                            double weightTransport, String locationFrom,
+                            String locatonTo, String estimatedTimeTransport) {
         super(companyName, companyAddress, companyProduct, incomeWeight, outWeight);
-        this.method = method;
+
+        // Initialize observers list
+        this.observers = new ArrayList<>();
+
+        // Initialize and populate the method list
+        this.methodList = new TransportMethodList();
+        methodList.addMethod("truck");
+        methodList.addMethod("ship");
+        methodList.addMethod("train");
+
         WeightTransport = weightTransport;
         LocationFrom = locationFrom;
         LocatonTo = locatonTo;
         EstimatedTimeTransport = estimatedTimeTransport;
     }
 
-    public String getMethod() {
-        return method;
+    // Iterate and print all transport methods
+    public void printAllMethods() {
+        Iterator iterator = methodList.createIterator();
+        System.out.println("Available Transport Methods:");
+        while (iterator.hasNext()) {
+            System.out.println(" - " + iterator.next());
+        }
     }
 
-    public void setMethod(String method) {
-        this.method = method;
+    public Iterator getMethodIterator() {
+        return methodList.createIterator();
     }
 
     public double getWeightTransport() {
@@ -61,16 +82,25 @@ public class TransportCompany extends Company implements TransportSubject {
 
     @Override
     public void registerObserver(Observers o) {
-        // print or send
+        if (!observers.contains(o)) {
+            observers.add(o);
+            System.out.println("Observer registered successfully for Transport Company: " + getCompanyName());
+        }
     }
 
     @Override
     public void removeObserver(Observers o) {
-
+        if (observers.remove(o)) {
+            System.out.println("Observer removed successfully from Transport Company: " + getCompanyName());
+        }
     }
 
     @Override
     public void notifyObservers() {
-
+        String transportMessage = "Transport notification - From: " + LocationFrom + ", To: " + LocatonTo + 
+                                  ", Weight: " + WeightTransport + " kg, Estimated Time: " + EstimatedTimeTransport;
+        for (Observers observer : observers) {
+            observer.update(transportMessage);
+        }
     }
 }

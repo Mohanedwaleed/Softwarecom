@@ -1,6 +1,6 @@
 package features.Flours;
 
-abstract class FlourTypes {
+public abstract class FlourTypes {
 
     // Template Method
     public void processFlour() {

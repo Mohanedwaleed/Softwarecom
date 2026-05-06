@@ -33,7 +33,35 @@ public class Distrbutioncompany extends Company implements Observers {
     }
 
     public void AssingnToPlace(String country, double totalWheat) {
-        // function to distbute the wheat
+        // Function to distribute the wheat to a specific country
+        if (country == null || country.isEmpty()) {
+            System.out.println("[ERROR] Invalid country name provided");
+            return;
+        }
+
+        if (totalWheat <= 0) {
+            System.out.println("[ERROR] Wheat amount must be greater than 0");
+            return;
+        }
+
+        if (totalWheat > this.totalWheat) {
+            System.out.println("[ERROR] Not enough wheat available. Available: " + this.totalWheat + " kg, Requested: " + totalWheat + " kg");
+            return;
+        }
+
+        if (!countries.contains(country)) {
+            countries.add(country);
+            System.out.println("[INFO] New country added to distribution list: " + country);
+        }
+
+        // Deduct the assigned wheat from total
+        this.totalWheat -= totalWheat;
+
+        System.out.println("=== Wheat Distribution ===");
+        System.out.println("Country: " + country);
+        System.out.println("Wheat Amount Assigned: " + totalWheat + " kg");
+        System.out.println("Remaining Wheat: " + this.totalWheat + " kg");
+        System.out.println("==========================");
     }
 
     public void update(String data) {
