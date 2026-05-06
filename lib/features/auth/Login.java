@@ -1,40 +1,68 @@
 package features.auth;
 
+import java.util.HashMap;
+import java.util.Map;
+
 public class Login {
-    private static String username;
-    protected static String password;
+
+    private String username;
+    private String password;
+    private String role;
+
+    private static final Map<String, String> users = new HashMap<>();
+    private static final Map<String, String> roles = new HashMap<>();
+
+    static {
+        users.put("admin", "admin123");
+        users.put("distribution", "dist123");
+        users.put("silo", "silo123");
+        users.put("mill", "mill123");
+        users.put("transport", "trans123");
+        users.put("factory", "factory123");
+        users.put("bakery", "bakery123");
+
+        roles.put("admin", "System Admin");
+        roles.put("distribution", "Distribution Company");
+        roles.put("silo", "Silo Company");
+        roles.put("mill", "Mills Company");
+        roles.put("transport", "Transport Company");
+        roles.put("factory", "Factory Company");
+        roles.put("bakery", "Bakery Company");
+    }
 
     public Login(String username, String password) {
         this.username = username;
         this.password = password;
     }
 
-    public String getPassword() {
-        return password;
-    }
+    public boolean authenticate() {
+        if (username == null || password == null) {
+            return false;
+        }
 
-    public void setPassword(String password) {
-        this.password = password;
-    }
+        String savedPassword = users.get(username.toLowerCase());
 
-    public String getUsername() {
-        return username;
-    }
-
-    public void setUsername(String username) {
-        this.username = username;
-    }
-
-    public  boolean authenticate() {
-        // Placeholder for authentication logic
-        // In a real application, this would check the username and password against a database
-        if ("admin".equals(username) && "password".equals(password)){
-            return true;
-        }else if ("company".equals(username) && "password".equals(password)){
-            return true;
-        }else if ("mills".equals(username) && "password".equals(password)){
+        if (savedPassword != null && savedPassword.equals(password)) {
+            role = roles.get(username.toLowerCase());
             return true;
         }
+
         return false;
+    }
+
+    public void showLoginResult() {
+        if (authenticate()) {
+            System.out.println("=================================");
+            System.out.println("Login Successful");
+            System.out.println("Welcome to Egyptian Wheat Tracking System");
+            System.out.println("User Role: " + role);
+            System.out.println("=================================");
+        } else {
+            System.out.println("Login Failed: Invalid username or password");
+        }
+    }
+
+    public String getRole() {
+        return role;
     }
 }
